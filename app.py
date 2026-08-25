@@ -34,11 +34,10 @@ def run_summary_pipeline(text_content):
     """
     try:
         completion = client.chat.completions.create(
-            model="llama3-70b-8192",  # Updated to Groq's active high-capacity model
+            model="llama-3.3-70b-specdec",  # Fixed: Swapped to active production text model ID
             messages=[{"role": "user", "content": prompt}],
             temperature=0.2
         )
-        # Added [0] list index array fix to resolve the 'list object has no attribute' error
         return completion.choices[0].message.content
     except Exception as e:
         return f"Error running AI summary: {e}"
