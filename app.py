@@ -34,7 +34,7 @@ def run_summary_pipeline(text_content):
     """
     try:
         completion = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",  # Updated to the primary production text model tag
+            model="groq/compound",  # Fixed: Swapped to Groq's active system model to resolve 404
             messages=[{"role": "user", "content": prompt}],
             temperature=0.2
         )
