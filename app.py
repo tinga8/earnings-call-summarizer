@@ -19,7 +19,7 @@ client = Groq(api_key=GROQ_API_KEY)
 # 3. Create Selection Tabs
 tab1, tab2 = st.tabs(["📝 Text Processing", "🎙️ Audio Processing"])
 
-# Framework for processing and summarizing text using updated production system
+# Framework for processing and summarizing text
 def run_summary_pipeline(text_content):
     prompt = f"""
     You are an expert financial analyst. Analyze the following earnings call text and provide a structured summary.
@@ -34,11 +34,12 @@ def run_summary_pipeline(text_content):
     """
     try:
         completion = client.chat.completions.create(
-            model="groq/compound",  # Updated to Groq's active production architecture
+            model="llama3-70b-8192",  # Updated to Groq's active high-capacity model
             messages=[{"role": "user", "content": prompt}],
             temperature=0.2
         )
-        return completion.choices.message.content
+        # Added [0] list index array fix to resolve the 'list object has no attribute' error
+        return completion.choices[0].message.content
     except Exception as e:
         return f"Error running AI summary: {e}"
 
@@ -67,11 +68,11 @@ with tab2:
                     with open("temp_audio_file", "wb") as f:
                         f.write(uploaded_audio.read())
                     
-                    # Call Active Groq Whisper API Turbo engine
+                    # Call Free Groq Whisper API Turbo engine
                     with open("temp_audio_file", "rb") as audio_file:
                         transcription = client.audio.transcriptions.create(
                             file=("temp_audio_file", audio_file.read()),
-                            model="whisper-large-v3-turbo",  # Updated to prevent transcription timeouts
+                            model="whisper-large-v3-turbo",  # Active fast transcription engine
                             response_format="text"
                         )
                     
