@@ -19,7 +19,7 @@ client = Groq(api_key=GROQ_API_KEY)
 # 3. Create Selection Tabs
 tab1, tab2 = st.tabs(["📝 Text Processing", "🎙️ Audio Processing"])
 
-# Framework for processing and summarizing text
+# Framework for processing and summarizing text using updated production system
 def run_summary_pipeline(text_content):
     prompt = f"""
     You are an expert financial analyst. Analyze the following earnings call text and provide a structured summary.
@@ -34,7 +34,7 @@ def run_summary_pipeline(text_content):
     """
     try:
         completion = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="groq/compound",  # Updated to Groq's active production architecture
             messages=[{"role": "user", "content": prompt}],
             temperature=0.2
         )
@@ -67,11 +67,11 @@ with tab2:
                     with open("temp_audio_file", "wb") as f:
                         f.write(uploaded_audio.read())
                     
-                    # Call Free Groq Whisper API
+                    # Call Active Groq Whisper API Turbo engine
                     with open("temp_audio_file", "rb") as audio_file:
                         transcription = client.audio.transcriptions.create(
                             file=("temp_audio_file", audio_file.read()),
-                            model="whisper-large-v3",
+                            model="whisper-large-v3-turbo",  # Updated to prevent transcription timeouts
                             response_format="text"
                         )
                     
